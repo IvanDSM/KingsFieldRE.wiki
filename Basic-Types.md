@@ -4,9 +4,13 @@ All names were created by @IvanDSM during the reverse engineering and are not re
 
 # Type index
 [KingsFieldBool](#KingsFieldBool)
+
 [KingsFieldItemID](#KingsFieldItemID)
+
 [KingsFieldMagicID](#KingsFieldMagicID)
+
 [KingsFieldMessageID](#KingsFieldMessageID)
+
 [KingsFieldMonsterMeshID](#KingsFieldMonsterMeshID)
 
 ## KingsFieldBool
