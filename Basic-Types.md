@@ -16,17 +16,17 @@ All names were created by @IvanDSM during the reverse engineering and are not re
 ## KingsFieldBool
 Length: 1 byte
 
-The KingsFieldBool type is a boolean-esque type that is false when it is equal to 0xFF and true when it is equal to anything else.
+The KingsFieldBool type is a boolean-esque type that is false when it is equal to 0xff and true when it is equal to anything else.
 
 | Hex value | Description |
 |-----------|-------------|
 | 0x??      | True        |
-| 0xFF      | False       |
+| 0xff      | False       |
 
 ## KingsFieldItemID
 Length: 1 byte and 4 byte versions
 
-This enumeration type is used to denominate items in King's Field. It includes types that are not valid items in the game, and most of them break the game. Unused items that break the game are noted with asterisks below.
+This enumeration type is used to denominate items in King's Field. It includes types that are not valid items in the game, and most of them break the game when it attempts to display them. Unused items that don't break the game are noted with asterisks below.
 
 
 
@@ -152,7 +152,7 @@ This enumeration type is used to denominate items in King's Field. It includes t
 | 0x75  	| Item: Arrow for the Bow             	|
 | 0x76  	| Item: Elf's Bolt                    	|
 | 0x77  	| Item: A (Herb)                      	|
-| 0xFF  	| None                                	|
+| 0xff  	| None                                	|
 
 ## KingsFieldMagicID
 
@@ -182,7 +182,7 @@ This enumeration type is used to denominate items in King's Field. The actual am
 | 0x11  	| Wind: Missile Shield  	|
 | 0x12  	| Light: Light          	|
 | 0x13  	| Light: Breath         	|
-| 0xFF  	| None                  	|
+| 0xff  	| None                  	|
 
 ## KingsFieldMessageID
 
@@ -227,7 +227,7 @@ This enumeration type is used to denominate the status update messages that appe
 | 0x20  	| Magic Gained         	|
 | 0x21  	| A Culture Medium     	|
 | 0x22  	| Lost The Effect      	|
-| 0xFF  	| None                 	|
+| 0xff  	| None                 	|
 
 ## KingsFieldMonsterMeshID
 

@@ -3,30 +3,30 @@ This page describes the data structure that represents a monster's state.
 ## Structure table
 This is a table of the known structure elements so far with their respective offsets.
 
-Bool bytes are true when set to 0x01 and false when set to anything else. However, 0xFF is most commonly used by the game as false. Weird bool bytes are false when set to 0xFF and true when set to anything else.
+Bool bytes are true when set to 0x01 and false when set to anything else. However, 0xFF is most commonly used by the game as false. 
 
 The parent index is used for when a monster object is a part of a bigger monster (for example, the kraken's head). When the part is dead, the parent object (in the kraken's case, the body) is accessed through KingsFieldMonsterArray[ParentIndex] and affected by damage, etc.
 
-| Offset 	| Type                  	| Description       	|
-|--------	|-----------------------	|-------------------	|
-| 0x00   	| weird bool byte       	| Disabled          	|
-| 0x01   	| byte *1               	| Mesh ID           	|
-| 0x02   	| byte *1               	| Monster Type      	|
-| 0x09   	| bool byte             	| Alive             	|
-| 0x0c   	| byte                  	| Current Animation 	|
-| 0x10   	| byte                  	| Current Animation 	|
-| 0x18   	| unsigned (?) short    	| ??? *3            	|
-| 0x1a   	| unsigned short        	| HP                	|
-| 0x22   	| unsigned short        	| Parent Index      	|
-| 0x2c   	| unk sign int          	| W/E (X) Position  	|
-| 0x30   	| unk sign int          	| Z Position        	|
-| 0x34   	| unk sign int          	| N/S (Y) Position  	|
-| 0x40   	| unsigned (?) short *2 	| X Rotation        	|
-| 0x42   	| unsigned (?) short *2 	| Z Rotation        	|
-| 0x44   	| unsigned (?) short *2 	| Y Rotation        	|
-| 0x48   	| short                 	| Model X Scale     	|
-| 0x4a   	| short                 	| Model Z Scale     	|
-| 0x4c   	| short                 	| Model Y Scale     	|
+| Offset 	| Type                    	| Description       	|
+|--------	|-------------------------	|-------------------	|
+| 0x00   	| KingsFieldBool          	| Disabled          	|
+| 0x01   	| KingsFieldMonsterMeshID 	| Mesh ID           	|
+| 0x02   	| byte *1                 	| Monster Type      	|
+| 0x09   	| bool byte               	| Alive             	|
+| 0x0b   	| KingsFieldItemID        	| Dropped Item      	|
+| 0x0c   	| byte                    	| Current Animation 	|
+| 0x18   	| unsigned (?) short      	| ??? *3            	|
+| 0x1a   	| unsigned short          	| HP                	|
+| 0x22   	| unsigned short          	| Parent Index      	|
+| 0x2c   	| unk sign int            	| W/E (X) Position  	|
+| 0x30   	| unk sign int            	| Z Position        	|
+| 0x34   	| unk sign int            	| N/S (Y) Position  	|
+| 0x40   	| unsigned (?) short *2   	| X Rotation        	|
+| 0x42   	| unsigned (?) short *2   	| Z Rotation        	|
+| 0x44   	| unsigned (?) short *2   	| Y Rotation        	|
+| 0x48   	| short                   	| Model X Scale     	|
+| 0x4a   	| short                   	| Model Z Scale     	|
+| 0x4c   	| short                   	| Model Y Scale     	|
 
 *1 - should probably define a type for this when we're able
 
