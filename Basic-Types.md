@@ -11,7 +11,7 @@ All names were created by @IvanDSM during the reverse engineering and are not re
 
 [KingsFieldMessageID](#KingsFieldMessageID)
 
-[KingsFieldMonsterMeshID](#KingsFieldMonsterMeshID)
+[KingsFieldEntityMeshID](#KingsFieldEntityMeshID)
 
 ## KingsFieldBool
 Length: 1 byte
@@ -229,11 +229,11 @@ This enumeration type is used to denominate the status update messages that appe
 | 0x22  	| Lost The Effect      	|
 | 0xff  	| None                 	|
 
-## KingsFieldMonsterMeshID
+## KingsFieldEntityMeshID
 
 Length: 1 byte
 
-This enumeration value is used in the monster structure to describe what mesh a monster instance uses. Changing it affects what mesh the game displays for a given monster instance. Items not listed in the table below hang the game.
+This enumeration value is used in the entity structure to describe what mesh an entity instance uses. Changing it affects what mesh the game displays for a given entity instance. Items not listed in the table below hang the game.
 
 Information on the Mesh IDs was mostly derived from [Shrine Maiden's cheat code list for KF2](http://mikosans.web.fc2.com/code/kings-field-2.html).
 
