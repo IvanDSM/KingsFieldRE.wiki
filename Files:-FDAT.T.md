@@ -14,7 +14,7 @@ This table is indexed by "true" file indexes - that is, the indexes after removi
 | 19-21      	| Necron's Coliseum Map Files 	|
 | 22-24      	| Guyra's Lair Map Files      	|
 | 24-26      	| Weird Debug Map Map Files   	|
-| 27         	| Base Textures               	|
+| 27         	| Base Textures (RTIM)         	|
 | 28         	| Game Database               	|
 | 29         	| Dagger Viewmodel            	|
 | 30         	| Short Sword Viewmodel       	|
