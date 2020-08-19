@@ -5,22 +5,22 @@ This is a table of the known structure elements so far with their respective off
 
 The "(Gold) Amount" field is only used by gold coin objects to signal how much gold they contain.
 
-| Offset 	| Type                     	| Description      	|
-|--------	|--------------------------	|------------------	|
-| 0x00   	| byte                     	| Visible *1       	|
-| 0x05   	| byte                     	| Lighting type?   	|
-| 0x06   	| KingsFieldItemID (4byte) 	| ItemID           	|
-| 0x14   	| unk sign int             	| W/E (X) Position 	|
-| 0x18   	| unk sign int             	| Z Position       	|
-| 0x1c   	| unk sign int             	| N/S (Y) Position 	|
-| 0x24   	| short *2                 	| W/E (X) Rotation 	|
-| 0x26   	| short *2                 	| Z Rotation       	|
-| 0x28   	| short *2                 	| N/S (Y) Rotation 	|
-| 0x2c   	| unsigned short           	| W/E (X) Scale    	|
-| 0x2e   	| unsigned short           	| Z Scale          	|
-| 0x30   	| unsigned short           	| N/S (Y) Scale    	|
-| 0x38   	| byte                     	| Pickable         	|
-| 0x3a   	| unsigned short           	| (Gold) Amount    	|
+| Offset 	| Type                	| Description      	|
+|--------	|---------------------	|------------------	|
+| 0x00   	| byte                	| Visible *1       	|
+| 0x05   	| byte                	| Lighting type?   	|
+| 0x06   	| KingsFieldObjectID  	| ObjectID         	|
+| 0x14   	| unk sign int        	| W/E (X) Position 	|
+| 0x18   	| unk sign int        	| Z Position       	|
+| 0x1c   	| unk sign int        	| N/S (Y) Position 	|
+| 0x24   	| short *2            	| W/E (X) Rotation 	|
+| 0x26   	| short *2            	| Z Rotation       	|
+| 0x28   	| short *2            	| N/S (Y) Rotation 	|
+| 0x2c   	| unsigned short      	| W/E (X) Scale    	|
+| 0x2e   	| unsigned short      	| Z Scale          	|
+| 0x30   	| unsigned short      	| N/S (Y) Scale    	|
+| 0x3e   	| KingsFieldMessageID 	| MessageID        	|
+| 0x40   	| pointer             	| Something         |
 
 *1 - Invisible when zero or divisible by 4.
 
