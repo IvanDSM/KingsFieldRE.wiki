@@ -15,7 +15,7 @@ This table is indexed by "true" file indexes - that is, the indexes after removi
 | 21-23      	| [Guyra's Lair Map Files](Map-Data)      	|
 | 24-26      	| [Weird Debug Map Map Files](Map-Data)   	|
 | 27         	| Base Textures (RTIM)         	            |
-| 28         	| Game Database               	            |
+| 28         	| [Game Database](Game-Database)            |
 | 29         	| Dagger Viewmodel            	            |
 | 30         	| Short Sword Viewmodel       	            |
 | 31         	| Knight Sword Viewmodel      	            |
