@@ -19,6 +19,7 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 | 0x0004 | Section 1 (Tilemap) Contents |
 | 0xFA04 | Section 2 (???) Size         |
 | 0xFA08 | Section 2 (???) Contents     |
+
 File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances. It also two other sections of unknown data.
 
 ### Tile Structure
