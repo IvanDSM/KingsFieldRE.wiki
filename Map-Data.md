@@ -54,7 +54,9 @@ Tile Rotation is expressed in numbers from 0 to 3, which are multiplied by 90 to
 | 0x3F4C | Section 4 (Object Instance Declarations) Contents         |
 | 0x601C | Section 5 (VFX Instance Declarations) Size                |
 | 0x6020 | Section 5 (VFX Instance Declarations) Contents            |
+
 File 2 is divided into five sections:
+
 * Entity Class Declarations [40]
 * Entity State Information [?]
 * Entity Instance Declarations [200]
@@ -63,7 +65,7 @@ File 2 is divided into five sections:
 
 ### Entity Class Declarations
 This section contains information about each type of entity in the map. There are 40 instance declarations in every map file. Unused declaration slots are defined empty by setting the Mesh ID to None (0xFF).
-. Here is the structure table including unknown fields:
+Here is the structure table including unknown fields:
 
 | Offset | DataType               | Name                |
 |--------|------------------------|---------------------|
