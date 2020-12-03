@@ -10,9 +10,9 @@ This table is indexed by "true" file indexes - that is, the indexes after removi
 | 6-8        	| Central Village Map Files   	|
 | 9-11       	| East Village Map Files      	|
 | 12-14      	| Cathedral Map Files         	|
-| 15-18      	| The Big Mine Map Files      	|
-| 19-21      	| Necron's Coliseum Map Files 	|
-| 22-24      	| Guyra's Lair Map Files      	|
+| 15-17      	| The Big Mine Map Files      	|
+| 18-20      	| Necron's Coliseum Map Files 	|
+| 21-23      	| Guyra's Lair Map Files      	|
 | 24-26      	| Weird Debug Map Map Files   	|
 | 27         	| Base Textures (RTIM)         	|
 | 28         	| Game Database               	|
