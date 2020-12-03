@@ -1,7 +1,12 @@
 This page describes the Game Database file.
 
 ## Storage
-The Game Database is stored in FDAT.T as true file 28. Its contents are as follows:
+The Game Database is stored in FDAT.T as true file 28. 
+This file contains 9 sections of data used internally by the game. 
+Each data section is preceded by its size as a 4-byte unsigned integer.
+
+The offsets to the sections (skipping the integer that defines their size) are as follows:
+
 | Offset | Description                           |
 |--------|---------------------------------------|
 | 0x0004 | Section 1 - Object Class Declarations |
@@ -19,19 +24,41 @@ The Game Database is stored in FDAT.T as true file 28. Its contents are as follo
 ## Section 2 - Weapon Stats
 
 ## Section 3 - Armor Stats
+This section is used to store the stats for each armor item in the game.
+This section contains 64 instances of the structure below.
+
+| Offset | Type    | Name                |
+|--------|---------|---------------------|
+| 0x0    | u_short | Thingie?            |
+| 0x2    | u_short | Slash Defense       |
+| 0x4    | u_short | Chop Defense        |
+| 0x6    | u_short | Stab Defense        |
+| 0x8    | u_short | Poison Defense      |
+| 0xa    | u_short | Dark Magic Defense  |
+| 0xc    | u_short | Fire Magic Defense  |
+| 0xe    | u_short | Earth Magic Defense |
+| 0x10   | u_short | Wind Magic Defense  |
+| 0x12   | u_short | Water Magic Defense |
+| 0x14   | u_short | Unknown             |
+| 0x16   | u_short | Unknown             |
+| 0x18   | u_short | Unknown             |
+| 0x1a   | u_short | Unknown             |
+| 0x1c   | u_short | Unknown             |
+| 0x1e   | u_short | Unknown             |
 
 ## Section 4 - Player Level Data
-This section is used to store the data for each player level.
+This section is used to store the data for each player level. This section contains 100 instances of the structure below.
 
 | Offset 	| Type           	| Description                   	|
 |--------	|----------------	|-------------------------------	|
 | 0x00   	| unsigned short 	| HP                            	|
 | 0x02   	| unsigned short 	| MP                            	|
-| 0x04   	| unsigned short 	| Str Power Increase            	|
-| 0x06   	| unsigned short 	| Mag Power Increase            	|
+| 0x04   	| unsigned short 	| Strength Power Increase          	|
+| 0x06   	| unsigned short 	| Magic Power Increase            	|
 | 0x08   	| unsigned int   	| Experience for the next level 	|
 
-For the first player level, Str Power Increase and Mag Power Increase are the actual Str Power and Mag Power values. For each level afterwards, they are the amount by which the powers increase in relation to the previous level.
+For the first player level, Str Power Increase and Mag Power Increase are the actual Str Power and Mag Power values. 
+For each level afterwards, they are the amount by which the powers increase in relation to the previous level.
 
 Example data:
 
@@ -55,28 +82,28 @@ Level 2
 
 ## Section 5 - Magic Data
 This section contains information about the magic spells in the game such as MP cost and damage.
-There are 63 instances of the structure below. Spells are indexed using the IDs from [KingsFieldMagicID](Basic-Types#KingsFieldMagicID).
+This section contains 64 instances of the structure below. Spells are indexed using the IDs from [KingsFieldMagicID](Basic-Types#KingsFieldMagicID).
 
-| Offset | DataType | Name           |
-|--------|----------|----------------|
-| 0x0    | bool     | PlayerHas      |
-| 0x1    | byte     | MagStaminaCost |
-| 0x2    | byte     | Unknown_x02    |
-| 0x3    | byte     | Unknown_x03    |
-| 0x4    | byte     | StatusEffect   |
-| 0x5    | byte     | Unknown_x05    |
-| 0x6    | byte     | Unknown_x06    |
-| 0x7    | byte     | Unknown_x07    |
-| 0x8    | u_short  | SomeDmg1       |
-| 0xa    | u_short  | SomeDmg2       |
-| 0xc    | u_short  | SomeDmg3       |
-| 0xe    | u_short  | FireDmg        |
-| 0x10   | u_short  | EarthDmg       |
-| 0x12   | u_short  | WindDmg        |
-| 0x14   | u_short  | WaterDmg       |
-| 0x16   | u_short  | MPCost         |
-| 0x18   | byte     | Unknown_x18    |
-| 0x19   | byte     | Unknown_x19    |
+| Offset | Type     | Name                |
+|--------|----------|---------------------|
+| 0x0    | bool     | Player Has          |
+| 0x1    | byte     | Magic Stamina Cost  |
+| 0x2    | byte     | Unknown             |
+| 0x3    | byte     | Unknown             |
+| 0x4    | byte     | Status Effect       |
+| 0x5    | byte     | Unknown             |
+| 0x6    | byte     | Unknown             |
+| 0x7    | byte     | Unknown             |
+| 0x8    | u_short  | Some Damage 1       |
+| 0xa    | u_short  | Some Damage 2       |
+| 0xc    | u_short  | Some Damage 3       |
+| 0xe    | u_short  | Fire Damage         |
+| 0x10   | u_short  | Earth Damage        |
+| 0x12   | u_short  | Wind Damage         |
+| 0x14   | u_short  | Water Damage        |
+| 0x16   | u_short  | MP Cost             |
+| 0x18   | byte     | Unknown             |
+| 0x19   | byte     | Unknown             |
 
 ## Section 6 - Unknown
 As of writing, the format of this section is unknown.
