@@ -20,8 +20,70 @@ The offsets to the sections (skipping the integer that defines their size) are a
 | 0x63AC | Section 9 - Unknown                   |
 
 ## Section 1 - Object Class Declarations
+This section is used by the game to check the behavior of objects of a certain type.
+This section contains 320 instances of the structure below.
+
+| Offset | Type    | Name             |
+|--------|---------|------------------|
+| 0x0    | byte    | Unknown          |
+| 0x1    | byte    | Some Type ?      |
+| 0x2    | byte    | Unknown          |
+| 0x3    | byte    | Unknown          |
+| 0x4    | u_short | Collision Radius |
+| 0x6    | byte    | Unknown          |
+| 0x7    | byte    | Unknown          |
+| 0x8    | u_short | Unknown          |
+| 0xa    | u_short | Unknown          |
+| 0xc    | byte    | Unknown          |
+| 0xd    | byte    | Unknown          |
+| 0xe    | byte    | Unknown          |
+| 0xf    | byte    | Unknown          |
+| 0x10   | byte    | Unknown          |
+| 0x11   | byte    | Unknown          |
+| 0x12   | byte    | Unknown          |
+| 0x13   | byte    | Unknown          |
+| 0x14   | byte    | Unknown          |
+| 0x15   | byte    | Unknown          |
+| 0x16   | byte    | Unknown          |
+| 0x17   | byte    | Unknown          |
 
 ## Section 2 - Weapon Stats
+This section is used to store the stats for each weapon item in the game.
+This section contains 18 instances of the structure below.
+
+| Offset | Type              | Name                       |
+|--------|-------------------|----------------------------|
+| 0x0    | KingsFieldSFX     | Sound Effect               |
+| 0x1    | byte              | Strength Stamina Cost      |
+| 0x2    | byte              | Unknown                    |
+| 0x3    | KingsFieldMagicID | Spell 1                    |
+| 0x4    | KingsFieldMagicID | Spell 2                    |
+| 0x5    | byte              | Spell 1 Shot Amount        |
+| 0x6    | u_short           | Slash Offense              |
+| 0x8    | u_short           | Chop Offense               |
+| 0xa    | u_short           | Stab Offense               |
+| 0xc    | u_short           | Holy Magic Offense         |
+| 0xe    | u_short           | Fire Magic Offense         |
+| 0x10   | u_short           | Earth Magic Offense        |
+| 0x12   | u_short           | Wind Magic Offense         |
+| 0x14   | u_short           | Water Magic Offense        |
+| 0x16   | u_short           | HP Restore Timer           |
+| 0x18   | u_short           | MP Restore Timer           |
+| 0x1a   | short             | Attack Range               |
+| 0x1c   | u_short           | Swing Speed                |
+| 0x1e   | u_short           | Swing Damage Start Time    |
+| 0x20   | u_short           | Spell 1 Cast Start Time    |
+| 0x22   | u_short           | Spell 1 Cast End Time      |
+| 0x24   | short             | Spell 2 Animation Speed    |
+| 0x26   | u_short           | Unknown                    |
+| 0x28   | u_short           | Spell 2 Damage Start Time? |
+| 0x2a   | u_short           | Unknown                    |
+| 0x2c   | u_short           | Unknown                    |
+| 0x2e   | u_short           | Unknown                    |
+| 0x30   | u_short           | Unknown                    |
+| 0x32   | short             | Unknown                    |
+| 0x34   | SVECTOR           | Position?                  |
+| 0x3c   | SVECTOR           | SomeVec                    |
 
 ## Section 3 - Armor Stats
 This section is used to store the stats for each armor item in the game.
@@ -49,7 +111,7 @@ This section contains 64 instances of the structure below.
 ## Section 4 - Player Level Data
 This section is used to store the data for each player level. This section contains 100 instances of the structure below.
 
-| Offset 	| Type           	| Description                   	|
+| Offset 	| Type           	| Name                           	|
 |--------	|----------------	|-------------------------------	|
 | 0x00   	| unsigned short 	| HP                            	|
 | 0x02   	| unsigned short 	| MP                            	|
