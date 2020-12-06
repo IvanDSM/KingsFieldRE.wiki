@@ -77,14 +77,30 @@ struct PrimitiveHeader {
 
 '**iLen**' is the length of the following primitive data, divided by four.
 
-'**flags**' is a bitwise field, used to say how this primitive is rendered. The bit descriptions are as follows:
-
+'**flags**' is a bitwise field, used to say how this primitive is rendered. The bit field description is as follows:
 | Bits | Name | Description |
 |------|------|-------------|
 |   0  |  LGT | Light Source Calculation |
-|   1  |. 
+|   1  |  FCE | Double Sided |
+|   2  |  GRD | Gradient Colours |
+| 3-7  |  N/A | Reserved |
 
-'**mode**' is a bitwise field, used to say what this primitive contains.
+
+'**mode**' is a bitwise field, used to say what this primitive contains. The bit field description is as follows:
+| Bits | Name | Description |
+|------|------|-------------|
+| 0    | TGE  | Texture Brightness Calculation |
+| 1    | ABE  | Translucency processing. |
+| 2    | TME  | Textured |
+| 3    | Quad | Polygon is Quad |
+| 4    | IIP  | Smooth Shaded
+| 5-7  | Code | Primitive type |
+
+The value of '**code**' in the bitfield above can be 0 for a Polygon, 1 for a Line or 2 for a Sprite (No examples have been found, but this is believed to be like a billboarded quad).
+
+There are also two more bit fields used within primitive packets _CBA_ and _TSB_.
+
+
 
 _**Primitive Configurations:**_
 TBD
