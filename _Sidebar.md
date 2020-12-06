@@ -1,7 +1,7 @@
 ### Main:
 * [Home](https://github.com/IvanDSM/KingsFieldRE/wiki)
 
-### KFII (JP):
+### King's Field (JP 2):
 * [Basic Types](https://github.com/IvanDSM/KingsFieldRE/wiki/KFUS:-Basic-Types)
 * [Crystal Spell List Structure](https://github.com/IvanDSM/KingsFieldRE/wiki/KFUS:-Crystal-Spell-List-Structure)
 * [Entity Structure](https://github.com/IvanDSM/KingsFieldRE/wiki/KFUS:-Entity-Structure)
