@@ -77,7 +77,12 @@ struct PrimitiveHeader {
 
 '**iLen**' is the length of the following primitive data, divided by four.
 
-'**flags**' is a bitwise field, used to say how this primitive is rendered.
+'**flags**' is a bitwise field, used to say how this primitive is rendered. The bit descriptions are as follows:
+
+| Bits | Name | Description |
+|------|------|-------------|
+|   0  |  LGT | Light Source Calculation |
+|   1  |. 
 
 '**mode**' is a bitwise field, used to say what this primitive contains.
 
