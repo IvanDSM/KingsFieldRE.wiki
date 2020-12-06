@@ -52,10 +52,34 @@ struct SVECTOR {
 Be weary! Vertex coordinates are technically **not** considered fixed point due to the PS1's use of integer coordinates.
 
 _**Normal Data:**_
-TBD
+
+Like _Vertex Data_, Normal data is not a structure but a list of _SVECTOR_ elements. The data can appear anywhere in the file, as it is pointed to by '**offNormal**' in a _Object_ structure.
+
+See _Vertex Data_ for the definition of _SVECTOR_
+
+Normal vectors **are** fixed point numbers, with 4 bits for the integer component and 12 for the fractional component. You must divide each element of the SVECTOR by 4096 in order to retrieve the correct values.
 
 _**Primitive Data:**_
-TBD
+
+Like _Vertex Data_, and _Normal Data_, Primitive data is a list pointed to by '**offPrimitive**' in an _Object_ structure.
+
+Each primitive is proceeded by a small header which declares what types of data will follow, and the size of the data that follows.
+
+```c
+struct PrimitiveHeader {
+    unsigned byte oLen;
+    unsigned byte iLen;
+    unsigned byte flags;
+    unsigned byte mode;
+};
+```
+'**oLen**' is the length of the primitive created by libGS in PS1 memory.
+
+'**iLen**' is the length of the following primitive data, divided by four.
+
+'**flags**' is a bitwise field, used to say how this primitive is rendered.
+
+'**mode**' is a bitwise field, used to say what this primitive contains.
 
 _**Primitive Configurations:**_
 TBD
