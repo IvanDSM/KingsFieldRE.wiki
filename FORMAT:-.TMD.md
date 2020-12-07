@@ -102,14 +102,21 @@ The value of '**code**' in the bitfield above can be 0 for a Polygon, 1 for a Li
 _**Primitive Configurations:**_
 A Primitive Configuration refers to a known primitive type in the TMD Model. There are more undocumented primitive configurations but the ones that follow are known to work.
 
-There are also two more bit fields used within primitive packets _CBA_ and _TSB_, which will be explained first.
+There are also two more bit fields used within primitive packets _CBA_ and _TSB_ which will be explained first.
 
 '**CBA**'
 | Bits | Name  | Description |
 |------|-------|-------------|
-| 0-5  | VramX | X Location of texture in VRAM, shifted right by 4 |
-| 6-14 | VramY | Y Location of texture in VRAM |
+| 0-5  | VramX | X Location of texture CLUT in VRAM, shifted right by 4 |
+| 6-14 | VramY | Y Location of texture CLUT in VRAM |
 | 15   | N/A   | Reserved. Should be 0 |  
 
+'**TSB**'
+| Bits | Name | Description |
+|------|------|-------------|
+| 0-4  | TPG  | Texture Page ID |
+| 5-6  | ABR  | Transparency Blend Method |
+| 7-8  | TPF  | Colour Blend Method |
+| 9-15 | N/A  | Reserved. Should be 0 |
 
 
