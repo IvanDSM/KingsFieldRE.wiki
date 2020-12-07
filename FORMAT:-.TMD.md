@@ -111,12 +111,18 @@ There are also two more bit fields used within primitive packets _CBA_ and _TSB_
 | 6-14 | VramY | Y Location of texture CLUT in VRAM |
 | 15   | N/A   | Reserved. Should be 0 |  
 
+
+
 '**TSB**'
 | Bits | Name | Description |
 |------|------|-------------|
 | 0-4  | TPG  | Texture Page ID |
 | 5-6  | ABR  | Transparency Blend Method |
-| 7-8  | TPF  | Colour Blend Method |
+| 7-8  | TPF  | Texture Colour Mode |
 | 9-15 | N/A  | Reserved. Should be 0 |
 
+The '**TPF**' value is the type of texture expected. It can be a value of 0 for 4bpp, 1 for 8bpp and 2 for 16bpp.
+
+The '**ABR**' value will control blending between what is currently on the display buffer and the primitive that is going to be drawn.
+0 is 50% + 50%, 1 is 100% + 100%, 2 is 100% - 100% and 3 is 100% + 25%.
 
