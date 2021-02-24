@@ -173,8 +173,15 @@ As of writing, the format of this section is unknown.
 ## Section 7 - Unknown
 As of writing, the format of this section is unknown.
 
-## Section 8 - Unknown
-As of writing, the format of this section is unknown.
+## Section 8 - Weird TMD List
+This section contains a weird list of TMDs (for hud/magic purposes), with a 16 byte header for each entry
 
-## Section 9 - Unknown
-As of writing, the format of this section is unknown.
+| Offset | Type     | Name                |
+|--------|----------|---------------------|
+| 0x0    | u_int    | Unknown             |
+| 0x4    | u_int    | Offset to next TMD  |
+| 0x8    | u_int    | Unknown             |
+| 0xC    | u_int    | Unknown             |
+
+## Section 9 - Weird TMD List
+This section is identical to section 8, but has different TMDs.
