@@ -168,7 +168,7 @@ This section contains 64 instances of the structure below. Spells are indexed us
 | 0x19   | byte     | Unknown             |
 
 ## Section 6 - Tile Render Param
-This section seems to control rendering parameters for tiles. It is unknown how they know which entry to use at present.
+This section is used to control tile/object lighting (basically grid lighting), there is 80 of them, 64 of which are loaded dynamically from this section of the Game DB. They appear to be a PsyQ colour matrix, followed by a basic colour and draw distance.
 
 | Offset | Type     | Name                |
 |--------|----------|---------------------|
