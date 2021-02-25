@@ -13,33 +13,36 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 
 ## File 1
 
-| Offset | Content                      |
-|--------|------------------------------|
-| 0x0000 | Section 1 (Tilemap) Size     |
-| 0x0004 | Section 1 (Tilemap) Contents |
-| 0xFA04 | Section 2 (???) Size         |
-| 0xFA08 | Section 2 (???) Contents     |
+| Offset | Content                         |
+|--------|---------------------------------|
+| 0x0000 | Section 1 (Tilemap) Size        |
+| 0x0004 | Section 1 (Tilemap) Contents    |
+| 0xFA04 | Section 2 (Collisions) Size     |
+| 0xFA08 | Section 2 (Collisions) Contents |
 
-File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances. It also two other sections of unknown data.
+File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances. Although it is known that Section 2 is related to collision, how exactly this works is unknown.
 
 ### Tile Structure
-
 This is a table of the full 10-byte long tile structure including unknown elements.
-
-Tile Rotation is expressed in numbers from 0 to 3, which are multiplied by 90 to get the true rotation in degrees.
 
 | Offset 	| Type 	| Description                 	|
 |--------	|------	|-----------------------------	|
 | 0x00   	| byte 	| Layer 1 Tile ID             	|
 | 0x01   	| byte 	| Layer 1 Elevation           	|
-| 0x02   	| byte 	| Layer 1 Rotation*           	|
-| 0x03   	| byte 	| Layer 1 Collision Something 	|
-| 0x04   	| byte 	| Layer 1 Zone Delimiter      	|
+| 0x02   	| byte 	| Layer 1 Rotation\*           	|
+| 0x03   	| byte 	| Layer 1 Collision Index 	|
+| 0x04   	| byte 	| Layer 1 Flags\*\*         	|
 | 0x05   	| byte 	| Layer 2 Tile ID             	|
 | 0x06   	| byte 	| Layer 2 Elevation           	|
-| 0x07   	| byte 	| Layer 2 Rotation*           	|
-| 0x08   	| byte 	| Layer 2 Collision Something 	|
-| 0x09   	| byte 	| Layer 2 Zone Delimiter      	|
+| 0x07   	| byte 	| Layer 2 Rotation\*           	|
+| 0x08   	| byte 	| Layer 2 Collision Index 	|
+| 0x09   	| byte 	| Layer 2 Flags\*\*         	|
+
+\* Tile Rotation is expressed in numbers from 0 to 3, which are multiplied by 90 to get the true rotation in degrees.\
+\**Flags (formally known as Zone Delimiter) is a bitwise field. Bits 0-5 (mask: 0011-1111) represent an index into a rendering parameter array (explained in Game Database)... Bits 6-7 (mask: 1100-0000) somehow control entities, like where they can go.
+
+### Collisions
+Not much is known about this section yet, but it starts with a 256 long list of shorts, which point into the data that follows it. Tiles use their 'Collision Index' value with this list. Apparently to Ecichi
 
 ## File 2
 
