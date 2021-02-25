@@ -42,7 +42,7 @@ This is a table of the full 10-byte long tile structure including unknown elemen
 \**Flags (formally known as Zone Delimiter) is a bitwise field. Bits 0-5 (mask: 0011-1111) represent an index into a rendering parameter array (explained in Game Database)... Bits 6-7 (mask: 1100-0000) somehow control entities, like where they can go.
 
 ### Collisions
-Not much is known about this section yet, but it starts with a 256 long list of shorts, which point into the data that follows it. Tiles use their 'Collision Index' value with this list. Apparently to Ecichi
+Not much is known about this section yet, but it starts with a 256 long list of shorts, which point into the data that follows it. Tiles use their 'Collision Index' value with this list. Apparently to Eiichi Hasegawa, this collision stuff is all done in 2D.
 
 ## File 2
 
