@@ -167,8 +167,17 @@ This section contains 64 instances of the structure below. Spells are indexed us
 | 0x18   | byte     | Unknown             |
 | 0x19   | byte     | Unknown             |
 
-## Section 6 - Unknown
-As of writing, the format of this section is unknown.
+## Section 6 - Tile Render Param
+This section seems to control rendering parameters for tiles. It is unknown how they know which entry to use at present.
+
+| Offset | Type     | Name                |
+|--------|----------|---------------------|
+| ....    | ....    | ....                |
+| 0x26    | byte    | Red                 |
+| 0x27    | byte    | Green               |
+| 0x28    | byte    | Blue                |
+| 0x29    | byte    | Unknown             |
+| 0x2A    | ushort  | Draw Distance       |
 
 ## Section 7 - Unknown
 As of writing, the format of this section is unknown.
