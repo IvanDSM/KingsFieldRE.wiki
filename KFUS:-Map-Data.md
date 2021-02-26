@@ -5,7 +5,7 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 
 | File           | Contents                                                                                           |
 |----------------|----------------------------------------------------------------------------------------------------|
-| File 1 (~66kB) | Tilemap, extra unknown data                                                                        |
+| File 1 (~66kB) | Tilemap, Collision Data                                                                            |
 | File 2 (~28kB) | Entity Class and Instance declarations, Object Instance declarations and VFX instance declarations |
 | File 3 (~6kB)  | Map script                                                                                         |
 
