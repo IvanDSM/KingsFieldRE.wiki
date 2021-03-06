@@ -39,7 +39,7 @@ This is a table of the full 10-byte long tile structure including unknown elemen
 | 0x09   	| byte 	| Layer 2 Flags\*\*         	|
 
 \* Tile Rotation is expressed in numbers from 0 to 3, which are multiplied by 90 to get the true rotation in degrees.\
-\**Flags (formally known as Zone Delimiter) is a bitwise field. 
+\**Flags (formally known as Zone Delimiter) is a bitwise field. \
 Bits 0-5 (mask: 0011-1111) Represent an index into a rendering parameter array (explained in Game Database)...\
 Bits 6   (mask: 0100-0000) Controls if an entity can pass through this tile\
 Bits 7   (mask: 1000-0000) Controls the switching of layers? Stepping on a tile with this bit set to 0, sets the current layer to render to Layer1\
