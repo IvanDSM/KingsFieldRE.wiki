@@ -194,7 +194,7 @@ This section contains a list of simple structures which control how different so
 
 \* This is equal to 0xFFFF when it is unused.
 
-## Section 8 - Weird TMD List
+## Section 8 - MO List
 This section contains a weird list of TMDs (for hud/magic purposes), with a 16 byte header for each entry
 
 | Offset | Type     | Name                |
@@ -204,5 +204,5 @@ This section contains a weird list of TMDs (for hud/magic purposes), with a 16 b
 | 0x8    | u_int    | Unknown             |
 | 0xC    | u_int    | Unknown             |
 
-## Section 9 - Weird TMD List
+## Section 9 - MO List
 This section is identical to section 8, but has different TMDs.
