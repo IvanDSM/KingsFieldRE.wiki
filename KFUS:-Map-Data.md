@@ -17,9 +17,10 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 |--------|---------------------------------|
 | 0x0000 | Section 1 (Tilemap) Size        |
 | 0x0004 | Section 1 (Tilemap) Contents    |
-| 0xFA04 | Section 2 (Collisions) Size     |
-| 0xFA08 | Section 2 (Collisions) Contents |
+| 0xFA04 | Section 2 (Collision) Size      |
+| 0xFA08 | Section 2 (Collision) Contents  |
 
+### Section 1 - Tilemap
 File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances.
 
 ### Tile Structure
@@ -44,16 +45,16 @@ Bits 0-5 (mask: 0011-1111) Index into a rendering parameter array (explained in 
 Bits 6   (mask: 0100-0000) Controls if an entity can pass through this tile\
 Bits 7   (mask: 1000-0000) Controls primary layer switching when the player stands on the tile.\
 
-### Collisions
+### Section 2 - Collision
 The collision file begins with an array of 256 ushorts, these are offsets from the end of this table in memory, to a collision packet. Collision packets contain any of the following 2 byte (short) values.
 
-*A Packet ID (present in all)
-*A XZ Bound
-*A Minimum Y
-*A Maximum Y
-*A Rotation Modifier
-*A Weird Divisor
-*A Weird Multiplier
+* A Packet ID (present in all)
+* A XZ Bound
+* A Minimum Y
+* A Maximum Y
+* A Rotation Modifier
+* A Weird Divisor
+* A Weird Multiplier
 
 ## File 2
 
