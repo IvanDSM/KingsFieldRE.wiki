@@ -20,7 +20,7 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 | 0xFA04 | Section 2 (Collisions) Size     |
 | 0xFA08 | Section 2 (Collisions) Contents |
 
-File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances. Although it is known that Section 2 is related to collision, how exactly this works is unknown.
+File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances.
 
 ### Tile Structure
 This is a table of the full 10-byte long tile structure including unknown elements.
@@ -40,12 +40,20 @@ This is a table of the full 10-byte long tile structure including unknown elemen
 
 \* Tile Rotation is expressed in numbers from 0 to 3, which are multiplied by 90 to get the true rotation in degrees.\
 \**Flags (formally known as Zone Delimiter) is a bitwise field. \
-Bits 0-5 (mask: 0011-1111) Represent an index into a rendering parameter array (explained in Game Database)...\
+Bits 0-5 (mask: 0011-1111) Index into a rendering parameter array (explained in Game Database)\
 Bits 6   (mask: 0100-0000) Controls if an entity can pass through this tile\
-Bits 7   (mask: 1000-0000) Controls the switching of layers? Stepping on a tile with this bit set to 0, sets the current layer to render to Layer1\
+Bits 7   (mask: 1000-0000) Controls primary layer switching when the player stands on the tile.\
 
 ### Collisions
-Not much is known about this section yet, but it starts with a 256 long list of shorts, which point into the data that follows it. Tiles use their 'Collision Index' value with this list. Apparently, this collision stuff is all done in 2D.
+The collision file begins with an array of 256 ushorts, these are offsets from the end of this table in memory, to a collision packet. Collision packets contain any of the following 2 byte (short) values.
+
+*A Packet ID (present in all)
+*A XZ Bound
+*A Minimum Y
+*A Maximum Y
+*A Rotation Modifier
+*A Weird Divisor
+*A Weird Multiplier
 
 ## File 2
 
