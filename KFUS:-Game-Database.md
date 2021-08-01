@@ -14,8 +14,8 @@ The offsets to the sections (skipping the integer that defines their size) are a
 | 0x22DC | Section 3 - Armor Stats               |
 | 0x2AE0 | Section 4 - Player Level Data         |
 | 0x2F94 | Section 5 - Magic Data                |
-| 0x3618 | Section 6 - Unknown                   |
-| 0x411C | Section 7 - Unknown                   |
+| 0x3618 | Section 6 - Tile Render Param         |
+| 0x411C | Section 7 - Sound Effect Param        |
 | 0x4B20 | Section 8 - Unknown                   |
 | 0x63AC | Section 9 - Unknown                   |
 
@@ -167,14 +167,42 @@ This section contains 64 instances of the structure below. Spells are indexed us
 | 0x18   | byte     | Unknown             |
 | 0x19   | byte     | Unknown             |
 
-## Section 6 - Unknown
-As of writing, the format of this section is unknown.
+## Section 6 - Tile Render Param
+This section is used to control tile/object lighting (basically grid lighting), there is 80 of them, 64 of which are loaded dynamically from this section of the Game DB. They appear to be a PsyQ colour matrix, followed by a basic colour and draw distance.
 
-## Section 7 - Unknown
-As of writing, the format of this section is unknown.
+| Offset | Type     | Name                |
+|--------|----------|---------------------|
+| ....    | ....    | ....                |
+| 0x26    | byte    | Red                 | *
+| 0x27    | byte    | Green               | *
+| 0x28    | byte    | Blue                | *
+| 0x29    | byte    | Unknown             | *
+| 0x2A    | ushort  | Draw Distance       |
 
-## Section 8 - Unknown
-As of writing, the format of this section is unknown.
+\* Red, Green, Blue and Unknown are seen as a single int. Unknown is probably padding.
 
-## Section 9 - Unknown
-As of writing, the format of this section is unknown.
+## Section 7 - Sound Effect Param
+This section contains a list of simple structures which control how different sound effects are played.
+
+| Offset | Type     | Name                |
+|--------|----------|---------------------|
+| 0x00    | short   | Unknown *           |
+| 0x02    | short   | Unknown             |
+| 0x04    | short   | VAB Tone ID         |
+| 0x06    | short   | Pitch               |
+| 0x08    | short   | Unknown             |
+
+\* This is equal to 0xFFFF when it is unused.
+
+## Section 8 - MO List
+This section contains a weird list of TMDs (for hud/magic purposes), with a 16 byte header for each entry
+
+| Offset | Type     | Name                |
+|--------|----------|---------------------|
+| 0x0    | u_int    | Unknown             |
+| 0x4    | u_int    | Offset to next TMD  |
+| 0x8    | u_int    | Unknown             |
+| 0xC    | u_int    | Unknown             |
+
+## Section 9 - MO List
+This section is identical to section 8, but has different TMDs.

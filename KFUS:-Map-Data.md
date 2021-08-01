@@ -5,7 +5,7 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 
 | File           | Contents                                                                                           |
 |----------------|----------------------------------------------------------------------------------------------------|
-| File 1 (~66kB) | Tilemap, extra unknown data                                                                        |
+| File 1 (~66kB) | Tilemap, Collision Data                                                                            |
 | File 2 (~28kB) | Entity Class and Instance declarations, Object Instance declarations and VFX instance declarations |
 | File 3 (~6kB)  | Map script                                                                                         |
 
@@ -13,33 +13,48 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 
 ## File 1
 
-| Offset | Content                      |
-|--------|------------------------------|
-| 0x0000 | Section 1 (Tilemap) Size     |
-| 0x0004 | Section 1 (Tilemap) Contents |
-| 0xFA04 | Section 2 (???) Size         |
-| 0xFA08 | Section 2 (???) Contents     |
+| Offset | Content                         |
+|--------|---------------------------------|
+| 0x0000 | Section 1 (Tilemap) Size        |
+| 0x0004 | Section 1 (Tilemap) Contents    |
+| 0xFA04 | Section 2 (Collision) Size      |
+| 0xFA08 | Section 2 (Collision) Contents  |
 
-File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances. It also two other sections of unknown data.
+### Section 1 - Tilemap
+File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances.
 
 ### Tile Structure
-
 This is a table of the full 10-byte long tile structure including unknown elements.
-
-Tile Rotation is expressed in numbers from 0 to 3, which are multiplied by 90 to get the true rotation in degrees.
 
 | Offset 	| Type 	| Description                 	|
 |--------	|------	|-----------------------------	|
 | 0x00   	| byte 	| Layer 1 Tile ID             	|
 | 0x01   	| byte 	| Layer 1 Elevation           	|
-| 0x02   	| byte 	| Layer 1 Rotation*           	|
-| 0x03   	| byte 	| Layer 1 Collision Something 	|
-| 0x04   	| byte 	| Layer 1 Zone Delimiter      	|
+| 0x02   	| byte 	| Layer 1 Rotation\*           	|
+| 0x03   	| byte 	| Layer 1 Collision Index 	|
+| 0x04   	| byte 	| Layer 1 Flags\*\*         	|
 | 0x05   	| byte 	| Layer 2 Tile ID             	|
 | 0x06   	| byte 	| Layer 2 Elevation           	|
-| 0x07   	| byte 	| Layer 2 Rotation*           	|
-| 0x08   	| byte 	| Layer 2 Collision Something 	|
-| 0x09   	| byte 	| Layer 2 Zone Delimiter      	|
+| 0x07   	| byte 	| Layer 2 Rotation\*           	|
+| 0x08   	| byte 	| Layer 2 Collision Index 	|
+| 0x09   	| byte 	| Layer 2 Flags\*\*         	|
+
+\* Tile Rotation is expressed in numbers from 0 to 3, which are multiplied by 90 to get the true rotation in degrees.\
+\**Flags (formally known as Zone Delimiter) is a bitwise field. \
+Bits 0-5 (mask: 0011-1111) Index into a rendering parameter array (explained in Game Database)\
+Bits 6   (mask: 0100-0000) Controls if an entity can pass through this tile\
+Bits 7   (mask: 1000-0000) Controls primary layer switching when the player stands on the tile.\
+
+### Section 2 - Collision
+The collision file begins with an array of 256 ushorts, these are offsets from the end of this table in memory, to a collision packet. Collision packets contain any of the following 2 byte (short) values.
+
+* A Packet ID (present in all)
+* A XZ Bound
+* A Minimum Y
+* A Maximum Y
+* A Rotation Modifier
+* A Weird Divisor
+* A Weird Multiplier
 
 ## File 2
 
