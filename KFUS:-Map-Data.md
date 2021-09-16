@@ -12,7 +12,6 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 **IMPORTANT: Every section in files 1 and 2 is preceeded by its length as an unsigned 4-byte number.**
 
 ## File 1
-
 | Offset | Content                         |
 |--------|---------------------------------|
 | 0x0000 | Section 1 (Tilemap) Size        |
@@ -21,7 +20,7 @@ Map files are stored in FDAT.T, from (true) files 0 to 26. For every map, there 
 | 0xFA08 | Section 2 (Collision) Contents  |
 
 ### Section 1 - Tilemap
-File 1 contains the game's tilemap as an 80x80 matrix (or an array of size 6400) of Tile Structure instances.
+The tilemap for KF2 and KF3 is stored as an 80x80 matrix (or array of 6400 elements) of Tile Structure.
 
 ### Tile Structure
 This is a table of the full 10-byte long tile structure including unknown elements.
@@ -46,15 +45,41 @@ Bits 6   (mask: 0100-0000) Controls if an entity can pass through this tile\
 Bits 7   (mask: 1000-0000) Controls primary layer switching when the player stands on the tile.\
 
 ### Section 2 - Collision
-The collision file begins with an array of 256 ushorts, these are offsets from the end of this table in memory, to a collision packet. Collision packets contain any of the following 2 byte (short) values.
+The collision data of KF2 and KF3 is stored as an offset table into a binary lump of many different packets. These collision packets (referred to as a Collision Packet) then have subpackets (referred too as a Collider Packet), which will define either a 4-point or 3-point collider for a tile.
 
-* A Packet ID (present in all)
-* A XZ Bound
-* A Minimum Y
-* A Maximum Y
-* A Rotation Modifier
-* A Weird Divisor
-* A Weird Multiplier
+### Collision Packet Structure
+| Offset 	| Type 	 | Description                 	|
+|--------	|------	 |-----------------------------	|
+| 0x00   	| uint16 | Some ID. Usually 0x1400      |
+| 0x02   	| uint16 | Number of ColliderPackets    |
+
+In order to support variability in the different ColliderPackets, each has it's own ID. These are the ColliderPackets known so far.
+
+### ColliderPacket - Floor (0x0010)
+| Offset 	| Type 	 | Description                 	|
+|--------	|------	 |-----------------------------	|
+| 0x00   	| uint16 | Packet ID. 0x0010            |
+| 0x02   	| sint16 | Elevation Offset             |
+
+### ColliderPacket - Ceiling (0x0011)
+| Offset 	| Type 	 | Description                 	|
+|--------	|------	 |-----------------------------	|
+| 0x00   	| uint16 | Packet ID. 0x0011            |
+| 0x02   	| sint16 | Unknown.                     |
+| 0x04   	| sint16 | Elevation Offset             |
+| 0x06   	| sint16 | Unknown.                     |
+
+### ColliderPacket - Water (0x0018)
+Identical data to Floor (0x0010), however the player/entities/items can move through these.
+
+### ColliderPacket - Wall Type 1 (0x0020)
+| Offset 	| Type 	 | Description                 	  |
+|--------	|------	 |--------------------------------|
+| 0x00   	| uint16 | Packet ID. 0x0020              |
+| 0x02   	| sint16 | XZ Offset                      |
+| 0x04   	| sint16 | Unknown                        |
+| 0x06   	| sint16 | Height                         |
+| 0x08   	| sint16 | Rotation  (Expressed as 0 - 3) |
 
 ## File 2
 
